@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="280" viewBox="0 0 1280 280" role="img">
+  <style>
+    .t { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1E0B0C; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7A5E5A; }
+    .badge { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7A5E5A; font-size: 11px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+    
+    @keyframes fadeSlide {
+      0%, 8% { opacity: 0; transform: translateX(-8px); }
+      20%, 82% { opacity: 1; transform: translateX(0); }
+      94%, 100% { opacity: 0; transform: translateX(-8px); }
+    }
+    .row { animation: fadeSlide 12s ease-in-out infinite; }
+  
+  </style>
+  <rect x="0.75" y="0.75" width="1278.5" height="278.5" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  
+    <text x="36" y="42" class="m" font-size="14" font-weight="600">■ about · git log --graph --oneline</text>
+    
+      <g class="row" style="animation-delay:0.00s">
+        <line x1="48" y1="90" x2="48" y2="120" stroke="#F08A80" stroke-width="2.5"/>
+        <circle cx="48" cy="82" r="6" fill="#E1141A"/>
+        <text x="72" y="87" class="t" font-size="15">
+          <tspan fill="#E1141A" font-weight="700">44ace9a</tspan> <tspan fill="#E1141A" font-weight="600">(HEAD -&gt; main)</tspan>  feat: researching post-quantum cryptography &amp; API security
+        </text>
+        <text x="1244" y="87" text-anchor="end" class="m" font-size="13">Today</text>
+      </g>
+    
+      <g class="row" style="animation-delay:0.30s">
+        <line x1="48" y1="136" x2="48" y2="166" stroke="#F08A80" stroke-width="2.5"/>
+        <circle cx="48" cy="128" r="6" fill="#E1141A"/>
+        <text x="72" y="133" class="t" font-size="15">
+          <tspan fill="#E1141A" font-weight="700">78b78fd</tspan>  docs: published project review paper on Zenodo
+        </text>
+        <text x="1244" y="133" text-anchor="end" class="m" font-size="13">May 2026</text>
+      </g>
+    
+      <g class="row" style="animation-delay:0.60s">
+        <line x1="48" y1="182" x2="48" y2="212" stroke="#F08A80" stroke-width="2.5"/>
+        <circle cx="48" cy="174" r="6" fill="#E1141A"/>
+        <text x="72" y="179" class="t" font-size="15">
+          <tspan fill="#E1141A" font-weight="700">0c5a26d</tspan>  ship: built AI Shield threat detection extension
+        </text>
+        <text x="1244" y="179" text-anchor="end" class="m" font-size="13">Feb 2026</text>
+      </g>
+    
+      <g class="row" style="animation-delay:0.90s">
+        
+        <circle cx="48" cy="220" r="6" fill="#E1141A"/>
+        <text x="72" y="225" class="t" font-size="15">
+          <tspan fill="#E1141A" font-weight="700">325c36c</tspan>  init: started building low-level C servers &amp; security tools
+        </text>
+        <text x="1244" y="225" text-anchor="end" class="m" font-size="13">2024</text>
+      </g>
+    
+  
+</svg>

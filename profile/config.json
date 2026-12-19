@@ -1,0 +1,79 @@
+{
+  "username": "DhiyanK",
+  "headerName": "DHIYAN",
+  "role": "Security Engineer & MSc Data Science Student",
+  "location": "Kochi, India",
+  "themeColor": "red",
+  "about": [
+    {
+      "message": "feat: researching post-quantum cryptography & API security",
+      "date": "Today"
+    },
+    {
+      "message": "docs: published project review paper on Zenodo",
+      "date": "May 2026"
+    },
+    {
+      "message": "ship: built AI Shield threat detection extension",
+      "date": "Feb 2026"
+    },
+    {
+      "message": "init: started building low-level C servers & security tools",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Python",
+    "C",
+    "C++",
+    "Linux",
+    "Kali Linux",
+    "Docker",
+    "FastAPI",
+    "PostgreSQL",
+    "Git",
+    "GitHub",
+    "Bash",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Wireshark",
+    "Burp Suite"
+  ],
+  "projects": [
+    {
+      "name": "AI Shield",
+      "link": "https://github.com/DhiyanK",
+      "description": "Chrome extension using FastAPI & Hugging Face to detect AI text and phishing.",
+      "language": "Python",
+      "tags": ["FastAPI", "Cybersecurity", "ML"]
+    },
+    {
+      "name": "C-HTTP-Server",
+      "link": "https://github.com/DhiyanK",
+      "description": "Low-level HTTP web server built from scratch using C socket programming.",
+      "language": "C",
+      "tags": ["Sockets", "Networking", "Systems"]
+    },
+    {
+      "name": "File-Integrity-Monitor",
+      "link": "https://github.com/DhiyanK",
+      "description": "SHA-256 cryptographic file monitoring tool to detect unauthorized changes.",
+      "language": "Python",
+      "tags": ["Security", "SHA-256", "Automation"]
+    },
+    {
+      "name": "DhiyanK.github.io",
+      "link": "https://dhiyank.github.io",
+      "description": "Terminal-themed developer portfolio with Matrix visual effects.",
+      "language": "JavaScript",
+      "tags": ["Portfolio", "Terminal-UI", "Web"]
+    }
+  ],
+  "links": {
+    "instagram": "https://instagram.com/YOUR_HANDLE",
+    "github": "https://github.com/DhiyanK",
+    "linkedin": "https://linkedin.com/in/YOUR_HANDLE",
+    "email": "mailto:your.email@example.com"
+  }
+}

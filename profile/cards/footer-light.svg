@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="88" viewBox="0 0 1280 88" role="img">
+  <style>
+    .t { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #1E0B0C; }
+    .m { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7A5E5A; }
+    .badge { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7A5E5A; font-size: 11px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+    
+    @keyframes bar {
+      0%, 8% { opacity: 0.12; }
+      25%, 82% { opacity: 1; }
+      95%, 100% { opacity: 0.12; }
+    }
+    .b { animation: bar 12s ease-in-out infinite; }
+  
+  </style>
+  <rect x="0.75" y="0.75" width="1278.5" height="86.5" rx="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  
+    <text x="36" y="49" class="t" font-size="15" font-weight="600">$ git push origin main</text>
+    <rect class="b" x="265" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.00s"/><rect class="b" x="283" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.04s"/><rect class="b" x="301" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.08s"/><rect class="b" x="319" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.12s"/><rect class="b" x="337" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.16s"/><rect class="b" x="355" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.20s"/><rect class="b" x="373" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.24s"/><rect class="b" x="391" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.28s"/><rect class="b" x="409" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.32s"/><rect class="b" x="427" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.36s"/><rect class="b" x="445" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.40s"/><rect class="b" x="463" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.44s"/><rect class="b" x="481" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.48s"/><rect class="b" x="499" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.52s"/><rect class="b" x="517" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.56s"/><rect class="b" x="535" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.60s"/><rect class="b" x="553" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.64s"/><rect class="b" x="571" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.68s"/><rect class="b" x="589" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.72s"/><rect class="b" x="607" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.76s"/><rect class="b" x="625" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.80s"/><rect class="b" x="643" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.84s"/><rect class="b" x="661" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.88s"/><rect class="b" x="679" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.92s"/><rect class="b" x="697" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:0.96s"/><rect class="b" x="715" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.00s"/><rect class="b" x="733" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.04s"/><rect class="b" x="751" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.08s"/><rect class="b" x="769" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.12s"/><rect class="b" x="787" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.16s"/><rect class="b" x="805" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.20s"/><rect class="b" x="823" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.24s"/><rect class="b" x="841" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.28s"/><rect class="b" x="859" y="37" width="13" height="14" rx="2.5" fill="#E1141A" style="animation-delay:1.32s"/>
+    <text x="1244" y="49" text-anchor="end" class="m" font-size="14">Everything up-to-date ✓</text>
+  
+</svg>

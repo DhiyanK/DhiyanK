@@ -1,0 +1,26 @@
+{
+  "name": "dhiyank",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DhiyanK/DhiyanK.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/DhiyanK/DhiyanK/issues"
+  },
+  "homepage": "https://github.com/DhiyanK/DhiyanK#readme",
+  "dependencies": {
+    "sharp": "0.33.5",
+    "simple-icons": "13.21.0",
+    "subset-font": "2.1.0"
+  }
+}

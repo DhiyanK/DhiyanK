@@ -526,7 +526,7 @@ function renderHeader(mode) {
   }
 
   const metaLine = `${config.location}  ·  @${config.username}`;
-  const cursorX = nx + 24 + Math.round(metaLine.length * 9.55);
+  const cursorX = nx + 24 + Math.round(metaLine.length * 8.95);
 
   // Cute curled-up sleeping pet cat tucked in bottom-right corner with breathing & floating zzz
   const sleepStyles = `
@@ -714,20 +714,29 @@ function renderStats(mode) {
     ['Stars', data.stats.stars],
     ['Repos', data.stats.repos],
   ];
-  const maxLog = Math.max(...items.map(([, v]) => Math.log10((v || 0) + 2)));
+  const maxLog = Math.max(1, ...items.map(([, v]) => Math.log10((v || 0) + 1)));
   const maxBlocks = 10;
   let bars = '';
   items.forEach(([label, val], i) => {
+    const num = Math.max(0, Number(val) || 0);
     const x = 66 + i * 108;
-    const blocks = Math.max(1, Math.round((Math.log10((val || 0) + 2) / maxLog) * maxBlocks));
-    for (let b = 0; b < blocks; b++) {
-      const y = 224 - b * 16;
-      const color = t.sq[Math.min(4, 1 + Math.floor((b / maxBlocks) * 3.9))];
-      const delay = (i * 0.14 + b * 0.05).toFixed(2);
-      bars += `<rect class="blk" x="${x}" y="${y}" width="64" height="12" rx="3" fill="${color}" style="animation-delay:${delay}s"/>`;
+    const blocks =
+      num === 0
+        ? 0
+        : Math.max(1, Math.min(maxBlocks, Math.round((Math.log10(num + 1) / maxLog) * maxBlocks)));
+    if (blocks === 0) {
+      bars += `<rect x="${x}" y="232" width="64" height="4" rx="2" fill="${t.sq[0]}"/>`;
+      bars += `<text x="${x + 32}" y="218" text-anchor="middle" class="m" font-size="14" font-weight="700">0</text>`;
+    } else {
+      for (let b = 0; b < blocks; b++) {
+        const y = 224 - b * 16;
+        const color = t.sq[Math.min(4, 1 + Math.floor((b / maxBlocks) * 3.9))];
+        const delay = (i * 0.14 + b * 0.05).toFixed(2);
+        bars += `<rect class="blk" x="${x}" y="${y}" width="64" height="12" rx="3" fill="${color}" style="animation-delay:${delay}s"/>`;
+      }
+      const topY = 224 - blocks * 16 + 2;
+      bars += `<text x="${x + 32}" y="${topY}" text-anchor="middle" class="t" font-size="14" font-weight="700">${num}</text>`;
     }
-    const topY = 224 - blocks * 16 + 2;
-    bars += `<text x="${x + 32}" y="${topY}" text-anchor="middle" class="t" font-size="14" font-weight="700">${val}</text>`;
     bars += `<text x="${x + 32}" y="258" text-anchor="middle" class="m" font-size="12">${label}</text>`;
   });
 
@@ -763,7 +772,20 @@ function renderLanguages(mode) {
     }
     .lq { animation: lift 11s ease-in-out infinite; }
   `;
-  const langs = data.languages.slice(0, 6).map((l, i) => ({
+  // Drop 0% languages and roll rounding remainder into "Other" so the 10x10 grid adds up cleanly to 100%
+  const nonZero = (data.languages || [])
+    .filter((l) => Number(l.percent) > 0)
+    .slice(0, 6)
+    .map((l) => ({ name: l.name, percent: Math.round(Number(l.percent)) }));
+  const sum = nonZero.reduce((acc, l) => acc + l.percent, 0);
+  if (sum > 0 && sum < 100) {
+    const rem = 100 - sum;
+    const existingOther = nonZero.find((l) => l.name.toLowerCase() === 'other');
+    if (existingOther) existingOther.percent += rem;
+    else if (nonZero.length < 6) nonZero.push({ name: 'Other', percent: rem });
+    else nonZero[nonZero.length - 1].percent += rem;
+  }
+  const langs = nonZero.map((l, i) => ({
     ...l,
     displayColor: t.langPalette[i % t.langPalette.length],
   }));
@@ -816,9 +838,23 @@ function renderStreak(mode) {
   `;
   const weeks = data.calendar.weeks.slice(-52);
   const { start: ls, end: le } = data.streaks.longest;
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   let cal = '';
-  const size = 13, gap = 3.5, ox = 36, oy = 76;
+  let monthLabels = '';
+  let lastMonth = -1;
+  let lastMonthX = -99;
+  const size = 13, gap = 3.5, ox = 36, oy = 82;
   weeks.forEach((wk, wi) => {
+    const firstDate = wk.contributionDays?.[0]?.date;
+    if (firstDate) {
+      const m = Number(firstDate.slice(5, 7)) - 1;
+      const mx = ox + wi * (size + gap);
+      if (m >= 0 && m < 12 && m !== lastMonth && mx - lastMonthX >= 34) {
+        monthLabels += `<text x="${mx.toFixed(1)}" y="71" class="m" font-size="10.5">${MONTHS[m]}</text>`;
+        lastMonth = m;
+        lastMonthX = mx;
+      }
+    }
     wk.contributionDays.forEach((d, di) => {
       const cnt = d.contributionCount;
       const lvl = cnt === 0 ? 0 : cnt < 3 ? 1 : cnt < 6 ? 2 : cnt < 10 ? 3 : 4;
@@ -830,6 +866,14 @@ function renderStreak(mode) {
     });
   });
 
+  // Compact contribution scale legend
+  let scaleSvg = `<text x="${ox}" y="220" class="m" font-size="10.5">Less</text>`;
+  t.sq.forEach((c, idx) => {
+    scaleSvg += `<rect x="${ox + 34 + idx * 14}" y="210" width="10.5" height="10.5" rx="2" fill="${c}"/>`;
+  });
+  scaleSvg += `<text x="${ox + 109}" y="220" class="m" font-size="10.5">More</text>`;
+
+  const dayWord = (n) => `${n} day${n === 1 ? '' : 's'}`;
   const stretchStyles = `
     @keyframes stretchEase {
       0%, 100% { transform: scaleX(1) scaleY(1); }
@@ -843,13 +887,15 @@ function renderStreak(mode) {
   const body = `
     <text x="36" y="42" class="m" font-size="14" font-weight="600"><tspan fill="${t.accent}">■</tspan> contributions &amp; streak</text>
     ${sampleBadge(w)}
+    ${monthLabels}
     ${cal}
+    ${scaleSvg}
     <text x="${statsX}" y="96" class="m" font-size="12">TOTAL</text>
     <text x="${statsX}" y="128" class="t" font-size="28" font-weight="700">${data.streaks.total}</text>
     <text x="${statsX}" y="172" class="m" font-size="12">CURRENT STREAK</text>
-    <text x="${statsX}" y="200" class="t" font-size="22" font-weight="700">${data.streaks.current.count} days</text>
+    <text x="${statsX}" y="200" class="${data.streaks.current.count > 0 ? 't' : 'm'}" font-size="22" font-weight="700">${dayWord(data.streaks.current.count)}</text>
     <text x="${statsX + 165}" y="96" class="m" font-size="12">LONGEST STREAK</text>
-    <text x="${statsX + 165}" y="128" class="a" font-size="28" font-weight="700">${data.streaks.longest.count} days</text>
+    <text x="${statsX + 165}" y="128" class="a" font-size="28" font-weight="700">${dayWord(data.streaks.longest.count)}</text>
     <text x="${statsX + 165}" y="152" class="m" font-size="11">${esc(ls)} → ${esc(le)}</text>
     ${stretchCat}
   `;
@@ -924,7 +970,7 @@ function renderLinkCard(label, key, mode) {
 function renderFooter(mode) {
   const t = THEMES[mode];
   const w = 1280, h = 104;
-  const defs = `<clipPath id="ftr-clip-${mode}"><rect x="14" y="2" width="${w - 28}" height="38"/></clipPath>`;
+  const defs = `<clipPath id="ftr-clip-${mode}"><rect x="12" y="2" width="${w - 24}" height="38"/></clipPath>`;
   const styles = `
     @keyframes barWave {
       0%, 10% { opacity: 0.16; transform: translateY(3px); }
@@ -932,10 +978,10 @@ function renderFooter(mode) {
       92%, 100% { opacity: 0.16; transform: translateY(3px); }
     }
     @keyframes footerRun {
-      0% { transform: translateX(-60px); opacity: 0; }
-      5% { opacity: 1; }
-      92% { opacity: 1; }
-      100% { transform: translateX(${w + 20}px); opacity: 0; }
+      0% { transform: translateX(-140px); opacity: 0; }
+      6% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(${w - 60}px); opacity: 0; }
     }
     @keyframes fRun1 { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @keyframes fRun2 { 0%, 49% { opacity: 0; } 50%, 100% { opacity: 1; } }
@@ -944,17 +990,27 @@ function renderFooter(mode) {
     .fr1 { animation: fRun1 0.3s steps(1, end) infinite; }
     .fr2 { animation: fRun2 0.3s steps(1, end) infinite; }
   `;
+  // Start inside the visible track so static previews & reduced-motion show the full cat + mouse + paws
   const paws = `
-    <g class="pawTrail" opacity="0.24">${drawSprite(CAT_SPRITES.paw, -18, 22, 2.0, mode, 0.25, 0.5)}</g>
-    <g class="pawTrail" opacity="0.14">${drawSprite(CAT_SPRITES.paw, -36, 23, 1.9, mode, 0.25, 0.5)}</g>
-    <g class="pawTrail" opacity="0.08">${drawSprite(CAT_SPRITES.paw, -54, 22, 1.8, mode, 0.25, 0.5)}</g>
+    <g class="pawTrail" opacity="0.24">${drawSprite(CAT_SPRITES.paw, 72, 24, 2.0, mode, 0.25, 0.5)}</g>
+    <g class="pawTrail" opacity="0.14">${drawSprite(CAT_SPRITES.paw, 54, 25, 1.9, mode, 0.25, 0.5)}</g>
+    <g class="pawTrail" opacity="0.08">${drawSprite(CAT_SPRITES.paw, 36, 24, 1.8, mode, 0.25, 0.5)}</g>
+  `;
+  const mouse = `
+    <g transform="translate(178, 28)">
+      <rect x="0" y="3" width="4" height="1.5" rx="0.7" fill="${t.muted}" opacity="0.8"/>
+      <rect x="4" y="1" width="9" height="5" rx="2.2" fill="${t.muted}"/>
+      <rect x="11" y="0" width="2.5" height="2.5" rx="1" fill="${t.muted}"/>
+      <rect x="12.5" y="2.5" width="2" height="2" rx="1" fill="${t.accent}"/>
+    </g>
   `;
   const runningCat = `
     <g clip-path="url(#ftr-clip-${mode})">
       <g class="fRunner">
         ${paws}
-        <g class="fr1">${drawSprite(CAT_SPRITES.runA, 0, 9, 3.2, mode, 0.3, 0.7)}</g>
-        <g class="fr2 f2" opacity="0">${drawSprite(CAT_SPRITES.runB, 0, 9, 3.2, mode, 0.3, 0.7)}</g>
+        <g class="fr1">${drawSprite(CAT_SPRITES.runA, 90, 11, 3.2, mode, 0.3, 0.7)}</g>
+        <g class="fr2 f2" opacity="0">${drawSprite(CAT_SPRITES.runB, 90, 11, 3.2, mode, 0.3, 0.7)}</g>
+        ${mouse}
       </g>
     </g>
     <line x1="28" y1="36" x2="${w - 28}" y2="36" stroke="${t.border}" stroke-width="1"/>

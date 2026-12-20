@@ -25,7 +25,7 @@
     
       <rect x="280" y="71" width="12" height="12" rx="3" fill="#F07124"/>
       <text x="302" y="82" class="t" font-size="14" font-weight="600">Python</text>
-      <text x="594" y="82" text-anchor="end" class="m" font-size="13">46%</text>
+      <text x="594" y="82" text-anchor="end" class="m" font-size="13">42%</text>
     
       <rect x="280" y="103" width="12" height="12" rx="3" fill="#FFAE5C"/>
       <text x="302" y="114" class="t" font-size="14" font-weight="600">JavaScript</text>

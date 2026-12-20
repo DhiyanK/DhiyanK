@@ -908,7 +908,7 @@ function renderProjectCard(p, mode) {
 
 function renderLinkCard(label, key, mode) {
   const t = THEMES[mode];
-  const w = 300, h = 64;
+  const w = 410, h = 64;
   const d = findIconPath(key);
   const icon = d
     ? `<g transform="translate(26, 20) scale(1.0)"><path d="${d}" fill="${t.accent}"/></g>`
@@ -998,7 +998,6 @@ for (let i = 0; i < config.projects.length; i++) {
 }
 
 const linkDefs = [
-  ['Instagram', 'instagram', config.links.instagram],
   ['GitHub', 'github', config.links.github],
   ['LinkedIn', 'linkedin', config.links.linkedin],
   ['Email', 'email', config.links.email],
@@ -1032,7 +1031,7 @@ ${pic('projects-heading', 'Selected projects')}
 
 <a href="${config.projects[2].link}">${pic('project-3', config.projects[2].name, '49%')}</a> <a href="${config.projects[3].link}">${pic('project-4', config.projects[3].name, '49%')}</a>
 
-${linkDefs.map(([label, key, url]) => `<a href="${url}">${pic(`link-${key}`, label, '23%')}</a>`).join(' ')}
+${linkDefs.map(([label, key, url]) => `<a href="${url}">${pic(`link-${key}`, label, '32%')}</a>`).join(' ')}
 
 ${pic('footer', 'Git push footer')}
 

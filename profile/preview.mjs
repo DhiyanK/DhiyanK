@@ -32,7 +32,7 @@ function section(theme) {
         <div style="display:flex;gap:2%;justify-content:space-between;">${img('project-1', '49%')}${img('project-2', '49%')}</div>
         <div style="display:flex;gap:2%;justify-content:space-between;">${img('project-3', '49%')}${img('project-4', '49%')}</div>
         <div style="display:flex;gap:2%;justify-content:space-between;">
-          ${img('link-instagram', '23.5%')}${img('link-github', '23.5%')}${img('link-linkedin', '23.5%')}${img('link-email', '23.5%')}
+          ${img('link-github', '32%')}${img('link-linkedin', '32%')}${img('link-email', '32%')}
         </div>
         ${img('footer')}
       </div>

@@ -60,22 +60,18 @@
   <img alt="DhiyanK.github.io" src="profile/cards/project-4-dark.svg" width="49%">
 </picture></a>
 
-<a href="https://instagram.com/YOUR_HANDLE"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-instagram-light.svg">
-  <img alt="Instagram" src="profile/cards/link-instagram-dark.svg" width="23%">
-</picture></a> <a href="https://github.com/DhiyanK"><picture>
+<a href="https://github.com/DhiyanK"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-github-light.svg">
-  <img alt="GitHub" src="profile/cards/link-github-dark.svg" width="23%">
-</picture></a> <a href="https://linkedin.com/in/YOUR_HANDLE"><picture>
+  <img alt="GitHub" src="profile/cards/link-github-dark.svg" width="32%">
+</picture></a> <a href="https://www.linkedin.com/in/dhiyan-muhammed-m-p"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-linkedin-light.svg">
-  <img alt="LinkedIn" src="profile/cards/link-linkedin-dark.svg" width="23%">
+  <img alt="LinkedIn" src="profile/cards/link-linkedin-dark.svg" width="32%">
 </picture></a> <a href="mailto:your.email@example.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-email-light.svg">
-  <img alt="Email" src="profile/cards/link-email-dark.svg" width="23%">
+  <img alt="Email" src="profile/cards/link-email-dark.svg" width="32%">
 </picture></a>
 
 <picture>
